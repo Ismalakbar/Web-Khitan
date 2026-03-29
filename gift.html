@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amplop Digital - Undangan Khitanan</title>
+    <!-- Import icon FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Style buatan kita -->
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Latar Belakang -->
+        <div class="bg-ornament" style="opacity: 0.1"></div>
+        
+        <div class="flex-center content-wrapper" style="justify-content: flex-start; padding-top: 3rem;">
+            
+            <div class="glass-card" align="center">
+                <i class="fa-solid fa-hand-holding-dollar text-gold" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h2 class="title-font text-gold">Amplop Digital</h2>
+                <div class="divider" style="opacity:0.3; margin:1rem auto;"></div>
+                <p class="text-sm">
+                    Doa restu Bapak/Ibu sekalian merupakan karunia yang sangat berarti bagi kami.<br>Namun jika Bapak/Ibu hendak memberikan tanda kasih/hadiah, dapat dikirimkan melalui:
+                </p>
+
+                <!-- Menampilkan Tampilan Transfer Rekening BCA -->
+                <div class="bank-card">
+                    <div class="bank-logo">BCA</div>
+                    <!-- REKENING BCA: Silakan ganti angka rekening dan nama di bawah ini -->
+                    <div class="bank-number">1234567890</div>
+                    <div class="bank-name">a.n. Ahmad Fathan S.Ked</div>
+                    
+                    <!-- Pastikan bagian data-copy="xxx" sesuai dengan nomor rekening di atas -->
+                    <button class="btn btn-outline btn-copy" data-copy="1234567890" style="font-size: 0.8rem; padding: 8px 16px;">
+                        <i class="fa-solid fa-copy"></i> Salin No. Rekening
+                    </button>
+                </div>
+
+                <!-- Menampilkan Tampilan Transfer E-Wallet (DANA) -->
+                <div class="bank-card">
+                    <div class="bank-logo" style="color:#118ee0">DANA</div>
+                    <!-- DATA DANA: Silakan ganti angka nomor handphone dan nama -->
+                    <div class="bank-number">08123456789</div>
+                    <div class="bank-name">a.n. Ibu Siti Aisyah</div>
+                    
+                    <!-- Pastikan bagian data-copy="xxx" diganti agar tombolnya bekerja -->
+                    <button class="btn btn-outline btn-copy" data-copy="08123456789" style="font-size: 0.8rem; padding: 8px 16px;">
+                        <i class="fa-solid fa-copy"></i> Salin Nomor DANA
+                    </button>
+                </div>
+
+                <div class="divider"></div>
+                
+                <h3 class="title-font text-gold" style="font-size:1.2rem; margin-bottom:0.5rem">Terima Kasih</h3>
+                <p class="text-sm">
+                    Semoga Allah membalas kebaikan Bapak/Ibu/Sdr/i semuanya. Amin ya Rabbal Alamin.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- HTML Bottom Navigation System (Saling menghubungkan menu html) -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Sampul</span>
+            </a>
+            <a href="beranda.html" class="nav-item">
+                <i class="fa-solid fa-calendar-alt"></i>
+                <span>Acara</span>
+            </a>
+            <a href="gift.html" class="nav-item active"> <!-- State Active hadiah -->
+                <i class="fa-solid fa-gift"></i>
+                <span>Hadiah</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Panggil Javascript -->
+    <script src="assets/script.js"></script>
+</body>
+</html>

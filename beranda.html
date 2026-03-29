@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Undangan Khitanan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/style.css">
+    <style>
+        .map-wrapper iframe {
+            width: 100%;
+            height: 250px;
+            border-radius: 12px;
+            border: none;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Latar Belakang Kustom Teks / Ornamen -->
+        <div class="bg-ornament" style="opacity: 0.2"></div>
+        
+        <div class="flex-center content-wrapper" style="justify-content: flex-start; padding-top: 3rem;">
+            
+            <div class="glass-card" align="center">
+                <span class="subtitle">Anak Kami Tercinta</span>
+                <!-- NAMA ANAK: Silakan ganti di sini -->
+                <h2 class="title-font text-gold" style="font-size: 2.2rem; margin: 15px 0;">
+                    Ahmad Fathan S.Ked
+                </h2>
+                <div class="divider"></div>
+                <!-- NAMA ORANG TUA: Ganti di area bawah ini -->
+                <p class="text-sm">
+                    Putra dari:<br>
+                    <strong>Bpk. Budi Santoso</strong><br>
+                    &<br>
+                    <strong>Ibu Siti Aisyah</strong>
+                </p>
+            </div>
+
+            <div class="glass-card" align="center">
+                <i class="fa-solid fa-calendar-check text-gold" style="font-size: 2.5rem; margin-bottom: 1rem;"></i>
+                <h3 class="title-font">Waktu Tasyakuran</h3>
+                
+                <!-- TANGGAL DAN JAM ACARA: -->
+                <p class="text-sm" style="margin-top: 10px;">
+                    <i class="fa-regular fa-calendar-days"></i> Minggu, 16 April 2028<br><hr style="border:0; margin:10px 0;">
+                    <i class="fa-regular fa-clock"></i> 09:00 WIB - Selesai
+                </p>
+                
+                <div class="divider" style="opacity:0.3"></div>
+                
+                <h3 class="title-font" style="margin-bottom: 10px;">Tempat</h3>
+                
+                <!-- LOKASI ACARA: -->
+                <p class="text-sm">
+                    <i class="fa-solid fa-location-dot"></i> Gedung Serbaguna Desa Sukaraya, Blok B No.15
+                </p>
+                <!-- LINK GOOGLE MAPS: Ganti link href https... dengan link Google Maps gedung acara Anda -->
+                <a href="https://goo.gl/maps/123456789" target="_blank" class="btn btn-outline" style="margin-top: 15px; font-size: 0.85rem">
+                    <i class="fa-solid fa-map"></i> Buka Google Maps
+                </a>
+            </div>
+
+        </div>
+
+        <!-- HTML Bottom Navigation System -->
+        <!-- Perhatikan link menunjuk ke .html sekarang -->
+        <nav class="bottom-nav">
+            <a href="index.html" class="nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Sampul</span>
+            </a>
+            <a href="beranda.html" class="nav-item active"> <!-- Active untuk state berada di sini -->
+                <i class="fa-solid fa-calendar-alt"></i>
+                <span>Acara</span>
+            </a>
+            <a href="gift.html" class="nav-item">
+                <i class="fa-solid fa-gift"></i>
+                <span>Hadiah</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Panggil Javascript -->
+    <script src="assets/script.js"></script>
+</body>
+</html>
