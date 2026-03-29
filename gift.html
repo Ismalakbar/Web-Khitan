@@ -2,82 +2,201 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amplop Digital - Undangan Khitanan</title>
-    <!-- Import icon FontAwesome -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Amplop Digital - Tema Safari</title>
+    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Style buatan kita -->
-    <link rel="stylesheet" href="assets/style.css">
+    
+    <!-- Google Fonts diload melalui Link agar font tidak goyah -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+          --color-bg: #EAF2E3; 
+          --color-gold: #DCA342; 
+          --color-text: #4A5D23; 
+          --color-accent: #C46D3B; 
+          --color-btn: #7E965D; 
+        }
+
+        /* Mengunci teks agar tidak diperbesar otomatis oleh browser HP */
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+          font-family: 'Nunito', sans-serif; 
+          background-color: #2b2b2b; 
+          color: var(--color-text); 
+          min-height: 100vh; 
+          overflow-x: hidden; 
+          padding-bottom: 90px;
+        }
+
+        .container {
+          max-width: 480px; margin: 0 auto; position: relative; 
+          display: flex; flex-direction: column; align-items: center; padding-top: 10px;
+          min-height: 100vh;
+          background-color: var(--color-bg); 
+        }
+
+        .container::before {
+          content: "";
+          position: fixed;
+          top: 0; left: 50%; transform: translateX(-50%);
+          width: 100%; max-width: 480px;
+          height: 100vh; 
+          background-image: url('bg-zoo.jpeg');
+          background-size: cover;
+          background-position: center top;
+          background-repeat: no-repeat;
+          z-index: 0;
+        }
+
+        /* Area Konten Dibuat Transparan Mutlak Agar Template Bawaan Terlihat Penuh */
+        .content-area {
+          background: transparent;
+          width: 90%; max-width: 440px; 
+          margin: 15vh auto 20px auto; 
+          border: none;
+          padding: 1.5rem 1rem 2rem 1rem;
+          position: relative; z-index: 10; text-align: center;
+          box-shadow: none;
+          animation: fadeUp 1s ease forwards;
+          backdrop-filter: none;
+        }
+
+        .title-name { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--color-accent); margin: 10px 0; text-shadow: 1px 1px 4px rgba(255,255,255,0.8); }
+        
+        /* Ornamen Batas Berupa Daun SVG / Batas Emas */
+        .divider {
+          width: 80%; height: 2px; background: var(--color-gold); margin: 20px auto; position: relative; border-radius: 5px; opacity: 0.7; box-shadow: 0 1px 2px rgba(255,255,255,0.5);
+        }
+
+        /* Kartu Rekening (Tema Kayu/Earth) Dibuat 85% Solid Agar Teks Norek Jelas */
+        .bank-card {
+          background: rgba(244, 238, 223, 0.9); border: 2px dashed var(--color-gold); border-radius: 15px; padding: 1.5rem; margin: 1.5rem 0;
+          text-align: left; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; position: relative;
+        }
+        .bank-card:hover { transform: scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .bank-logo { font-size: 1.8rem; font-weight: 800; font-style: italic; color: var(--color-text); margin-bottom: 0.5rem; }
+        .bank-number { font-size: 1.5rem; letter-spacing: 2px; font-weight: 800; margin-bottom: 0.5rem; font-family: 'Nunito', monospace; color: var(--color-accent); }
+        .bank-name { font-size: 0.95rem; color: #5a6b43; margin-bottom: 1.2rem; font-weight: 800;}
+        
+        /* Tombol Safari */
+        .btn-outline {
+          background-color: rgba(255,255,255,0.9); color: var(--color-btn); border: 2px solid var(--color-btn);
+          border-radius: 50px; display: inline-flex; align-items: center; justify-content: center;
+          font-family: 'Nunito', sans-serif; cursor: pointer; font-weight: 800; transition: all 0.3s;
+          padding: 10px 20px; font-size: 0.9rem; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .btn-outline:hover { background: var(--color-btn); color: white; transform: scale(1.02); }
+
+        .text-desc { font-size: 0.95rem; color: #4A5D23; line-height: 1.6; font-weight: 800; text-shadow: 1px 1px 3px rgba(255,255,255,0.9); }
+        .earth-icon { font-size: 3rem; color: var(--color-btn); margin-bottom: 10px; filter: drop-shadow(1px 1px 2px rgba(255,255,255,0.8)); }
+
+        .bottom-nav {
+          position: fixed; bottom: 15px; left: 50%; transform: translateX(-50%); width: 90%; max-width: 440px;
+          background: #394a21; 
+          border: 2px solid var(--color-gold); display: flex; justify-content: space-around;
+          padding: 8px; z-index: 100; border-radius: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+        .nav-item { color: #8C9970; text-decoration: none; display: flex; flex-direction: column; align-items: center; font-size: 0.75rem; font-weight: 800; transition: all 0.3s; padding: 6px 10px; border-radius: 20px; font-family: 'Nunito', sans-serif;}
+        .nav-item i { font-size: 1.2rem; margin-bottom: 4px; }
+        .nav-item.active { color: white; background: var(--color-btn); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(126, 150, 93, 0.4);}
+        .nav-item:hover:not(.active) { color: var(--color-gold); }
+
+        /* Toast Popup CSS (Warna Daun) */
+        .toast {
+          position: fixed; top: -100px; left: 50%; transform: translateX(-50%);
+          background-color: var(--color-btn); color: white; border: 2px solid var(--color-gold);
+          padding: 14px 28px; border-radius: 30px; font-family: 'Nunito', sans-serif;
+          font-weight: 700; z-index: 10000; transition: top 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+          box-shadow: 0 10px 30px rgba(126, 150, 93, 0.4);
+        }
+        .toast.show { top: 30px; }
+
+        @keyframes fadeUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+
+    </style>
 </head>
 <body>
     <div class="container">
-        <!-- Latar Belakang -->
-        <div class="bg-ornament" style="opacity: 0.1"></div>
         
-        <div class="flex-center content-wrapper" style="justify-content: flex-start; padding-top: 3rem;">
+        <div class="content-area">
             
-            <div class="glass-card" align="center">
-                <i class="fa-solid fa-hand-holding-dollar text-gold" style="font-size: 3rem; margin-bottom: 1rem;"></i>
-                <h2 class="title-font text-gold">Amplop Digital</h2>
-                <div class="divider" style="opacity:0.3; margin:1rem auto;"></div>
-                <p class="text-sm">
-                    Doa restu Bapak/Ibu sekalian merupakan karunia yang sangat berarti bagi kami.<br>Namun jika Bapak/Ibu hendak memberikan tanda kasih/hadiah, dapat dikirimkan melalui:
-                </p>
+            <i class="fa-solid fa-gift earth-icon"></i>
+            <h2 class="title-name" style="font-size: 1.8rem;">Amplop Digital</h2>
+            <div class="divider"></div>
+            
+            <p class="text-desc" style="font-size: 0.85rem; padding: 0 10px;">
+                Doa restu Anda merupakan karunia yang sangat berarti. Jika Bapak/Ibu hendak memberikan tanda kasih, dapat dikirimkan melalui:
+            </p>
 
-                <!-- Menampilkan Tampilan Transfer Rekening BCA -->
-                <div class="bank-card">
-                    <div class="bank-logo">BCA</div>
-                    <!-- REKENING BCA: Silakan ganti angka rekening dan nama di bawah ini -->
-                    <div class="bank-number">1234567890</div>
-                    <div class="bank-name">a.n. Ahmad Fathan S.Ked</div>
-                    
-                    <!-- Pastikan bagian data-copy="xxx" sesuai dengan nomor rekening di atas -->
-                    <button class="btn btn-outline btn-copy" data-copy="1234567890" style="font-size: 0.8rem; padding: 8px 16px;">
-                        <i class="fa-solid fa-copy"></i> Salin No. Rekening
-                    </button>
-                </div>
-
-                <!-- Menampilkan Tampilan Transfer E-Wallet (DANA) -->
-                <div class="bank-card">
-                    <div class="bank-logo" style="color:#118ee0">DANA</div>
-                    <!-- DATA DANA: Silakan ganti angka nomor handphone dan nama -->
-                    <div class="bank-number">08123456789</div>
-                    <div class="bank-name">a.n. Ibu Siti Aisyah</div>
-                    
-                    <!-- Pastikan bagian data-copy="xxx" diganti agar tombolnya bekerja -->
-                    <button class="btn btn-outline btn-copy" data-copy="08123456789" style="font-size: 0.8rem; padding: 8px 16px;">
-                        <i class="fa-solid fa-copy"></i> Salin Nomor DANA
-                    </button>
-                </div>
-
-                <div class="divider"></div>
+            <!-- HANYA 1 REKENING BCA -->
+            <div class="bank-card">
+                <div class="bank-logo" style="color:#005ca5">BCA</div>
+                <div class="bank-number">6870732544</div>
+                <div class="bank-name">a.n Yenni Nurcahyati</div>
                 
-                <h3 class="title-font text-gold" style="font-size:1.2rem; margin-bottom:0.5rem">Terima Kasih</h3>
-                <p class="text-sm">
-                    Semoga Allah membalas kebaikan Bapak/Ibu/Sdr/i semuanya. Amin ya Rabbal Alamin.
-                </p>
+                <button class="btn-outline btn-copy" data-copy="6870732544">
+                    <i class="fa-regular fa-copy"></i>&nbsp; Salin No. Rekening
+                </button>
             </div>
+
+            <p class="text-desc" style="font-size: 0.9rem; margin-top:20px;">
+                Terimakasih banyak atas doa dan kasih sayangnya.
+            </p>
 
         </div>
 
-        <!-- HTML Bottom Navigation System (Saling menghubungkan menu html) -->
         <nav class="bottom-nav">
             <a href="index.html" class="nav-item">
-                <i class="fa-solid fa-house"></i>
-                <span>Sampul</span>
+                <i class="fa-solid fa-house-chimney"></i><span>Beranda</span> 
             </a>
             <a href="beranda.html" class="nav-item">
-                <i class="fa-solid fa-calendar-alt"></i>
-                <span>Acara</span>
+                <i class="fa-solid fa-calendar-days"></i><span>Acara</span>
             </a>
-            <a href="gift.html" class="nav-item active"> <!-- State Active hadiah -->
-                <i class="fa-solid fa-gift"></i>
-                <span>Hadiah</span>
+            <a href="doa.html" class="nav-item"> 
+                <i class="fa-solid fa-hands-praying"></i><span>Doa</span>
+            </a>
+            <a href="gift.html" class="nav-item active"> <!-- State Active -->
+                <i class="fa-solid fa-gift"></i><span>Hadiah</span>
             </a>
         </nav>
+        
+        <div id="toast-notification" class="toast">Nomor Berhasil Disalin!</div>
     </div>
+    
+    <!-- Script HTML / JS Tanpa File Terpisah untuk Papan Klip -->
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const copyButtons = document.querySelectorAll('.btn-copy');
+        copyButtons.forEach(button => {
+          button.addEventListener('click', (e) => {
+            e.preventDefault();
+            const textToCopy = button.getAttribute('data-copy');
+            if (textToCopy) {
+              navigator.clipboard.writeText(textToCopy).then(() => {
+                showToast('Nomor Berhasil Disalin!');
+              }).catch(err => { showToast('Gagal menyalin, coba lakukan manual.'); });
+            }
+          });
+        });
 
-    <!-- Panggil Javascript -->
-    <script src="assets/script.js"></script>
+        function showToast(message) {
+          let toast = document.getElementById('toast-notification');
+          toast.textContent = message;
+          setTimeout(() => { toast.classList.add('show'); }, 100);
+          setTimeout(() => { toast.classList.remove('show'); }, 3000);
+        }
+      });
+    </script>
 </body>
 </html>

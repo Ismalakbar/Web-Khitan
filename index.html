@@ -2,53 +2,119 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Khitanan Premium</title>
-    <!-- Font Awesome untuk icon-icon -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Style utama buatan sendiri -->
-    <link rel="stylesheet" href="assets/style.css">
+    <!-- Mengunci skala halaman agar tidak berubah ukuran/zoom (Tetap) di HP -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Undangan Tasyakuran - Tema Animal Zoo</title>
     
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts diload melalui Link agar pasti terbaca dan bentuknya tidak berubah di HP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Dancing+Script:wght@600;700&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,700&display=swap" rel="stylesheet">
+    
+    <!-- CSS Internal -->
     <style>
-        /* CSS Khusus Cover Index */
-        .cover-content {
-            z-index: 10;
+        :root {
+          --color-bg: #EAF2E3; 
+          --color-gold: #DCA342; 
+          --color-text: #4A5D23; 
+          --color-accent: #C46D3B; 
+          --color-btn: #7E965D; 
         }
+
+        /* Mengunci teks agar tidak diperbesar otomatis oleh browser HP (Tetap) */
+        html {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+          font-family: 'Nunito', sans-serif; 
+          background-color: #2b2b2b;
+          color: var(--color-text); 
+          min-height: 100vh; 
+          overflow-x: hidden; 
+        }
+
+        .container {
+          max-width: 480px; margin: 0 auto; min-height: 100vh; position: relative; display: flex; flex-direction: column; align-items: center;
+          background-color: var(--color-bg); 
+        }
+
+        .container::before {
+          content: "";
+          position: fixed;
+          top: 0; left: 50%; transform: translateX(-50%);
+          width: 100%; max-width: 480px;
+          height: 100vh; 
+          background-image: url('bg-zoo.jpeg');
+          background-size: cover;
+          background-position: center top;
+          background-repeat: no-repeat;
+          z-index: 0;
+        }
+
+        .content-area {
+          background: transparent;
+          width: 90%; max-width: 400px; 
+          margin: 15vh auto 0 auto; 
+          border: none;
+          padding: 1rem 1rem;
+          position: relative; z-index: 10; text-align: center;
+          box-shadow: none;
+          animation: slideUp 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+          backdrop-filter: none;
+        }
+
+        .profile-img-container {
+          width: 150px; height: 150px; border-radius: 50%; padding: 4px; margin: 15px auto 20px auto;
+          background: linear-gradient(135deg, var(--color-gold), var(--color-btn));
+          box-shadow: 0 8px 15px rgba(0,0,0,0.15);
+        }
+        .profile-img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; border: 4px solid #fff; }
+
+        .title-cursive { font-family: 'Dancing Script', cursive; font-size: 2.8rem; color: var(--color-gold); line-height: 1.2; margin-bottom: 5px; text-shadow: 1px 1px 3px rgba(255,255,255,0.8); }
+        .title-name { font-family: 'Playfair Display', serif; font-size: 3.0rem; font-weight: 700; color: var(--color-accent); margin: 15px 0; line-height: 1; letter-spacing: 1px; text-shadow: 1px 1px 5px rgba(255,255,255,0.8);}
+        .text-date { font-family: 'Nunito', sans-serif; font-size: 0.95rem; letter-spacing: 3px; color: var(--color-text); font-weight: 800; text-transform: uppercase; margin-bottom: 15px; text-shadow: 1px 1px 2px rgba(255,255,255,0.9);}
+        .text-desc { font-size: 0.95rem; color: #4A5D23; line-height: 1.6; margin-bottom: 2rem; font-weight: 800; text-shadow: 1px 1px 2px rgba(255,255,255,0.8);}
+
+        .btn {
+          display: inline-flex; align-items: center; justify-content: center; padding: 12px 30px;
+          background-color: var(--color-btn); color: #fff; border: none; border-radius: 50px;
+          font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1rem; text-decoration: none; cursor: pointer; transition: 0.3s;
+          box-shadow: 0 6px 15px rgba(126, 150, 93, 0.4); border: 2px solid #fff;
+        }
+        .btn:hover { background-color: #637a44; transform: scale(1.05); }
+
+        @keyframes slideUp { 0% { transform: translateY(50px); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+
     </style>
 </head>
 <body>
     <div class="container">
-        <!-- Latar Belakang Kustom Teks / Ornamen -->
-        <div class="bg-ornament"></div>
-        
-        <div class="flex-center cover-content">
-            <!-- Glassmorphism Card Cover -->
-            <div class="glass-card">
-                <span class="subtitle">Undangan Khitanan</span>
-                <!-- NAMA ANAK (Silakan ganti teks "Ahmad Fathan" di bawah ini) -->
-                <h1 class="title-large text-gold">Ahmad Fathan</h1>
-                <p class="text-sm" style="margin-bottom: 2rem;">
-                    Bismillahirahmanirrahim. Puji Syukur ke hadirat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam majelis tasyakuran khitanan putra kami.
-                </p>
-                
-                <!-- FOTO ANAK (Ganti link https... dengan foto klien Anda jika diperlukan) -->
-                <div class="profile-img-container">
-                    <img src="https://images.unsplash.com/photo-1596484552834-6a58f850e0a1?auto=format&fit=crop&w=400&q=80" alt="Foto Anak" class="profile-img">
-                </div>
-
-                <!-- TANGGAL ACARA (Ganti tanggal di bawah ini) -->
-                <p class="subtitle" style="font-size: 0.9rem;">Sabtu, 15 April 2028</p>
-                <div class="divider"></div>
-                
-                <!-- Tombol ini menghubungkan index.html ke beranda.html -->
-                <a href="beranda.html" class="btn">
-                    <i class="fa-solid fa-envelope-open-text" style="margin-right: 8px;"></i> Buka Undangan
-                </a>
+        <div class="content-area">
+            <h1 class="title-cursive">Tasyakuran</h1>
+            <p class="text-date">Sabtu, 11 April 2026</p>
+            
+            <div class="profile-img-container">
+                <img src="foto-anak.jpeg" alt="Foto Anak" class="profile-img">
             </div>
+
+            <h2 class="title-name">Agam Fathulzen</h2>
+            
+            <p class="text-desc">
+                Bismillahirahmanirrahim.<br>Puji Syukur ke hadirat Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara kami.
+            </p>
+            
+            <a href="beranda.html" class="btn">
+                Buka Undangan &nbsp;<i class="fa-solid fa-arrow-right"></i>
+            </a>
         </div>
     </div>
-    
-    <!-- Memanggil file script js buatan kita -->
-    <script src="assets/script.js"></script>
 </body>
 </html>
